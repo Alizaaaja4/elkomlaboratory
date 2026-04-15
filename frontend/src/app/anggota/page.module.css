@@ -1,0 +1,395 @@
+/* ---------------------------------
+   Tab Controls
+--------------------------------- */
+.tabContainer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.tabBtn {
+  padding: 0.75rem 2rem;
+  border-radius: 99px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tabBtn:hover {
+  background: rgba(139, 16, 16, 0.05);
+  color: var(--brand);
+}
+
+.tabBtn.activeTab {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+  box-shadow: 0 4px 15px rgba(139, 16, 16, 0.4);
+}
+
+
+/* ---------------------------------
+   Org Chart Tree Container
+--------------------------------- */
+
+/* Individual Trees */
+.treeSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.treeNode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.treeNodeCore {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.treeLineVertical {
+  width: 2px;
+  height: 25px;
+  background: var(--brand);
+  opacity: 0.4;
+}
+
+/* Core leaders sejajar (Ketua + Wakil) */
+.leadersSejajar {
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+  padding-top: 15px; /* space for connection from above */
+}
+/* Horizontal bridge connecting both leaders internally */
+.leadersSejajar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 15px;
+  border-top: 2px solid var(--brand);
+  border-left: 2px solid var(--brand);
+  border-right: 2px solid var(--brand);
+  opacity: 0.4;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+/* The stalk bridging upwards natively from center */
+.leadersSejajar::after {
+  content: '';
+  position: absolute;
+  top: -25px; /* reaches up to the vertical line from parent */
+  left: 50%;
+  width: 2px;
+  height: 25px;
+  background: var(--brand);
+  opacity: 0.4;
+  transform: translateX(-50%);
+}
+
+/* Graduate Assistant Branching Left */
+.gradAssistantSide {
+  position: absolute;
+  left: -220px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+.horizontalSideConnector {
+  width: 100px;  /* bridge horizontally to the core's center line */
+  height: 2px;
+  background: var(--brand);
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+
+/* ---------------------------------
+   MAIN BRANCHES (Struktur Lab vs KK)
+--------------------------------- */
+.orgBranches {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  gap: 4rem; /* large gap between main groups */
+}
+
+/* The first huge branch */
+.orgBranchMainGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding-top: 30px; 
+}
+
+/* Connects the main groups horizontally */
+.orgBranchMainGroup::after {
+  content: ''; position: absolute; top: 0; width: 100%; border-top: 2px solid var(--brand); opacity: 0.4;
+}
+.orgBranchMainGroup:first-child::after { width: 50%; right: 0; left: auto; }
+.orgBranchMainGroup:last-child::after { width: 50%; left: 0; right: auto; }
+.orgBranchMainGroup:only-child::after { display: none; }
+
+/* Connects main group upwards */
+.orgBranchMainGroup::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 30px; background: var(--brand); opacity: 0.4; transform: translateX(-50%);
+}
+
+.branchMainHeader {
+  padding: 0.6rem 2rem;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: white;
+  background: var(--brand);
+  box-shadow: 0 4px 15px rgba(139,16,16,0.3);
+  text-align: center;
+  position: relative;
+}
+
+
+/* ---------------------------------
+   INNER BRANCHES (SDM, ALAT, LPWAN, dsb)
+--------------------------------- */
+.orgBranchesInner {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  gap: 1rem;
+}
+
+.orgBranchInner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.5rem;
+  position: relative;
+  padding-top: 30px; 
+}
+
+/* Inner Horizontal connect */
+.orgBranchInner::after {
+  content: ''; position: absolute; top: 0; width: 100%; border-top: 2px solid var(--brand); opacity: 0.4;
+}
+.orgBranchInner:first-child::after { width: 50%; right: 0; left: auto; }
+.orgBranchInner:last-child::after { width: 50%; left: 0; right: auto; }
+.orgBranchInner:only-child::after { display: none; }
+
+/* Inner Vertical connect */
+.orgBranchInner::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 30px; background: var(--brand); opacity: 0.4; transform: translateX(-50%);
+}
+
+.branchHeader {
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: white;
+  background: var(--gradient-brand);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+  white-space: nowrap;
+}
+
+.branchHeader::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: var(--brand);
+  opacity: 0.4;
+  transform: translateX(-50%);
+}
+
+.memberListCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem; /* Very tight grouping */
+}
+
+
+/* ---------------------------------
+   Cards Styling
+--------------------------------- */
+.pembinaCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--gradient-card);
+  border: 1px solid var(--border-card);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  position: relative;
+  min-width: 200px;
+}
+
+.avatarLarge {
+  width: 45px;
+  height: 45px;
+  background: var(--gradient-brand);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.textMuted {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0.2rem 0;
+}
+
+/* Micro Card */
+.microCard {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  width: 175px; 
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  transition: all 0.2s;
+  position: relative;
+  text-align: left;
+  gap: 0.6rem;
+}
+
+.microCard:hover {
+  transform: scale(1.02);
+  border-color: var(--brand);
+}
+
+.coreBorder {
+  border: 1px solid var(--brand);
+  background: var(--gradient-card);
+  box-shadow: 0 4px 12px var(--brand-glow-sm);
+}
+
+.gradBorder {
+  border: 1px dashed var(--brand);
+  background: transparent;
+}
+
+.microAvatar {
+  width: 32px;
+  height: 32px;
+  background: rgba(139, 16, 16, 0.1);
+  color: var(--brand);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.microInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.microName {
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.microMailIcon {
+  color: var(--text-muted);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+}
+.microMailIcon:hover {
+  color: var(--brand);
+}
+
+.tinyBadge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: white;
+  padding: 0.1rem 0.25rem;
+  border-radius: 3px;
+  line-height: 1;
+  display: inline-block;
+}
+
+.microRole {
+  font-size: 0.55rem;
+  color: var(--brand);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .orgBranches {
+    flex-direction: column;
+    gap: 4rem;
+    align-items: center;
+  }
+  .orgBranchMainGroup::after { display: none; }
+  .orgBranchMainGroup::before { display: none; }
+}
+
+@media (max-width: 600px) {
+  .gradAssistantSide {
+    position: relative;
+    left: 0;
+    top: 0;
+    transform: none;
+    margin-bottom: 20px;
+  }
+  .horizontalSideConnector { display: none; }
+}

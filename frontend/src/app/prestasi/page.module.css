@@ -1,0 +1,67 @@
+.achievementGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.achCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.achHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.achYear {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.achAward {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(139, 16, 16, 0.1);
+  border: 1px solid rgba(139, 16, 16, 0.25);
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #FF6060;
+  width: fit-content;
+}
+
+.achTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.achDesc {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.achTeam {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.achTeamLabel {
+  color: #8B1010;
+  font-weight: 600;
+}

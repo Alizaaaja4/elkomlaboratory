@@ -1,0 +1,312 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+}
+
+/* Scrolled — adapts to both themes */
+.navbar.scrolled {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.65rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Light mode scrolled */
+[data-theme='light'] .navbar.scrolled {
+  background: rgba(248, 249, 250, 0.95);
+}
+
+/* Dark mode scrolled */
+[data-theme='dark'] .navbar.scrolled {
+  background: rgba(8, 8, 16, 0.95);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logoElkom {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #c70b0b, #FF2A2A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logoSub {
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Desktop Nav */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.7rem;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  background: rgba(139, 16, 16, 0.08);
+}
+
+[data-theme='dark'] .navLink {
+  color: #A0A0C0;
+}
+
+[data-theme='dark'] .navLink:hover {
+  color: #fff;
+  background: rgba(139, 16, 16, 0.12);
+}
+
+.chevron {
+  font-size: 0.65rem;
+  opacity: 0.7;
+  transition: transform 0.2s;
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  padding: 0.5rem;
+  min-width: 190px;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-lg);
+  animation: dropIn 0.15s ease;
+  z-index: 10;
+}
+
+[data-theme='dark'] .dropdown {
+  background: rgba(14, 14, 26, 0.97);
+  border-color: rgba(139, 16, 16, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.dropdownItem {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.dropdownItem:hover {
+  background: rgba(139, 16, 16, 0.1);
+  color: #c70b0b;
+}
+
+[data-theme='dark'] .dropdownItem {
+  color: #A0A0C0;
+}
+
+[data-theme='dark'] .dropdownItem:hover {
+  background: rgba(139, 16, 16, 0.15);
+  color: #FF6060;
+}
+
+/* Mobile Toggle */
+.mobileToggle {
+  display: none;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.mobileToggle:hover {
+  background: rgba(139,16,16,0.08);
+}
+
+/* Mobile Menu */
+.mobileMenu {
+  display: none;
+  flex-direction: column;
+  padding: 0.75rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  animation: slideDown 0.2s ease;
+}
+
+[data-theme='light'] .mobileMenu {
+  background: rgba(248, 249, 250, 0.98);
+}
+
+[data-theme='dark'] .mobileMenu {
+  background: rgba(8, 8, 16, 0.98);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobileLink {
+  display: block;
+  padding: 0.7rem 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: color 0.2s;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.mobileLink:hover {
+  color: var(--brand);
+}
+
+.mobileSub {
+  padding-left: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.mobileSubLink {
+  display: block;
+  padding: 0.45rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.mobileSubLink:hover {
+  color: var(--brand);
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablet landscape & smaller desktops: compress nav */
+@media (max-width: 1100px) {
+  .navLink {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .inner {
+    gap: 1rem;
+  }
+}
+
+/* Tablet portrait: switch to hamburger */
+@media (max-width: 860px) {
+  .navLinks {
+    display: none;
+  }
+
+  .mobileToggle {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .mobileMenu {
+    display: flex;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.85rem 0;
+  }
+
+  .logoElkom {
+    font-size: 0.95rem;
+  }
+
+  .navbar.scrolled {
+    padding: 0.55rem 0;
+  }
+}

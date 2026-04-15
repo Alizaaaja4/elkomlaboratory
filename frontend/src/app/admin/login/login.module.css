@@ -1,0 +1,67 @@
+.loginContainer {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: radial-gradient(circle at 50% 50%, rgba(139, 16, 16, 0.05) 0%, transparent 60%);
+}
+
+.loginBox {
+  background: rgba(14, 14, 26, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 16, 16, 0.2);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 16, 16, 0.4) inset;
+}
+
+.loginHead {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.loginIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(139,16,16,0.2), rgba(80,8,8,0.3));
+  border: 1px solid rgba(139, 16, 16, 0.4);
+  color: #FF6060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 0 20px rgba(139, 16, 16, 0.2);
+}
+
+.loginTitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+  color: white;
+}
+
+.loginDesc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.plInput {
+  padding-left: 2.75rem !important;
+}

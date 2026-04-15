@@ -1,0 +1,143 @@
+.searchBar {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.searchInput:focus {
+  border-color: var(--brand);
+  background: rgba(139, 16, 16, 0.05);
+  box-shadow: 0 0 0 3px rgba(139, 16, 16, 0.12);
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
+}
+
+.filterRow {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.filterLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.resultCount {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.pubList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pubItem {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--gradient-card);
+  border: 1px solid rgba(139, 16, 16, 0.1);
+  border-radius: var(--radius-lg);
+  transition: all 0.25s ease;
+}
+
+.pubItem:hover {
+  border-color: rgba(139, 16, 16, 0.28);
+  transform: translateY(-2px);
+}
+
+.pubNum {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+}
+
+.pubBody {
+  flex: 1;
+}
+
+.pubMetas {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.pubYear {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.pubTitle {
+  font-size: 0.97rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 0.35rem;
+}
+
+.pubAuthors {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.2rem;
+}
+
+.pubJournal {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.pubDoi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: #FF6060;
+  text-decoration: none;
+  word-break: break-all;
+  transition: opacity 0.2s;
+}
+
+.pubDoi:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
